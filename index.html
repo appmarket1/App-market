@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6200EE; /* Deep Purple */
+            --primary-light: #BB86FC;
+            --secondary-color: #03DAC6; /* Teal */
+            --background-color: #F8F9FA; /* Light Gray */
+            --surface-color: #FFFFFF; /* White */
+            --text-color: #333333;
+            --text-light: #666666;
+            --danger-color: #CF6679; /* Red */
+            --success-color: #03DAC6; /* Teal */
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px; /* Reduced padding */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            font-size: 24px; /* Reduced font size */
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+        }
+        header .logo i {
+            margin-right: 8px;
+            font-size: 26px; /* Reduced icon size */
+        }
+
+        header .search-container {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 4px 8px; /* Reduced padding */
+            flex-grow: 1;
+            margin-left: 20px;
+            max-width: 400px;
+        }
+
+        header .search-container input {
+            flex-grow: 1;
+            padding: 7px 10px; /* Reduced padding */
+            border-radius: 5px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 15px; /* Reduced font size */
+            outline: none;
+        }
+        header .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        header .search-container button {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 7px 10px; /* Reduced padding */
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 17px; /* Reduced font size */
+            transition: background-color 0.3s ease;
+        }
+        header .search-container button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .page {
+            padding: 20px;
+            margin-bottom: 70px; /* Space for fixed navbar */
+        }
+
+        .app-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+
+        .app-card {
+            background-color: var(--surface-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 15px;
+            width: 140px; /* Fixed width for better grid alignment */
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .app-card img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 22%; /* Softer square */
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .app-card .app-name {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        .app-card .downloads {
+            font-size: 0.85em;
+            color: var(--text-light);
+        }
+
+        /* App Detail Page */
+        .app-detail-page {
+            display: none;
+            padding: 20px;
+        }
+
+        .back-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+        .back-button:hover {
+            background-color: #5100B8;
+        }
+        .back-button i {
+            margin-right: 8px;
+        }
+
+        .app-detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+            background-color: var(--surface-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .app-detail-header img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 25%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .app-detail-info h2 {
+            margin: 0;
+            font-size: 2.2em;
+            color: var(--primary-color);
+        }
+
+        .app-detail-info p {
+            margin: 8px 0;
+            color: var(--text-light);
+            font-size: 1.1em;
+        }
+
+        .screenshots {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            margin-bottom: 30px;
+            padding-bottom: 10px; /* For scrollbar space */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+        .screenshots::-webkit-scrollbar {
+            height: 8px;
+        }
+        .screenshots::-webkit-scrollbar-track {
+            background: var(--background-color);
+            border-radius: 10px;
+        }
+        .screenshots::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+        .screenshots::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        .screenshots img {
+            width: 180px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        .screenshots img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Modern Install Button */
+        .install-button {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 20px auto; /* Centered and space below */
+            padding: 15px 30px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .install-button:hover {
+            background-color: #02a89a;
+            transform: translateY(-2px);
+        }
+
+        .install-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-light);
+            transition: width 0.3s ease-in-out;
+            z-index: 0;
+        }
+
+        .install-button span {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .install-button.downloading {
+            background-color: #FFC107; /* Yellow for downloading */
+        }
+        .install-button.installing {
+            background-color: #4CAF50; /* Green for installing */
+        }
+
+        /* Fullscreen Screenshot */
+        .fullscreen-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .fullscreen-overlay.active {
+            opacity: 1;
+        }
+        .fullscreen-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: var(--border-radius);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        .fullscreen-overlay .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 36px;
+            cursor: pointer;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        .fullscreen-overlay .close-btn:hover {
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--surface-color);
+            padding: 10px 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            z-index: 100;
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+        }
+
+        .navbar button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 0.9em;
+            padding: 8px 15px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.3s ease, transform 0.2s ease;
+            font-weight: 500;
+        }
+        .navbar button i {
+            font-size: 24px;
+        }
+        .navbar button:hover {
+            color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .navbar button.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Add App Page */
+        #addAppPage h2, #downloadsPage h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 2em;
+        }
+
+        #addAppPage input[type="text"],
+        #addAppPage input[type="number"],
+        #addAppPage label {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1em;
+            box-sizing: border-box;
+            background-color: var(--surface-color);
+            transition: border-color 0.3s ease;
+        }
+        #addAppPage input[type="text"]:focus,
+        #addAppPage input[type="number"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(98, 0, 238, 0.2);
+            outline: none;
+        }
+
+        #addAppPage label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 8px;
+            padding: 0; /* Override default input padding */
+        }
+
+        #screenshotUrlContainer, #keywordInputContainer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .screenshot-url-input, .keyword-input {
+            flex-grow: 1;
+            min-width: 120px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+
+        #screenshotUrlContainer button, #keywordInputContainer button {
+            background-color: var(--primary-light);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: background-color 0.3s ease;
+        }
+        #screenshotUrlContainer button:hover, #keywordInputContainer button:hover {
+            background-color: var(--primary-color);
+        }
+
+        #addAppPage button[onclick="submitNewApp()"] {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+        }
+        #addAppPage button[onclick="submitNewApp()"]:hover {
+            background-color: #5100B8;
+            transform: translateY(-2px);
+        }
+
+        /* Upload Progress Overlay */
+        .upload-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 10001;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            font-size: 1.5em;
+            backdrop-filter: blur(5px);
+        }
+        .upload-progress-bar-container {
+            width: 80%;
+            max-width: 400px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            height: 20px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .upload-progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--secondary-color);
+            border-radius: 20px;
+            transition: width 0.3s ease-in-out;
+        }
+        .upload-message {
+            margin-top: 15px;
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        /* Downloaded Apps Page */
+        #downloadsPage .app-card {
+            width: 180px; /* Slightly wider for buttons */
+        }
+        #downloadsPage .app-card button {
+            width: calc(100% - 20px);
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #downloadsPage .app-card button:first-of-type { /* Install button */
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        #downloadsPage .app-card button:first-of-type:hover {
+            background-color: #5100B8;
+        }
+        #downloadsPage .app-card button:last-of-type { /* Delete button */
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+        }
+        #downloadsPage .app-card button:last-of-type:hover {
+            background-color: #A03D4C;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                padding: 10px;
+            }
+            header .search-container {
+                width: 100%;
+                margin-left: 0;
+                order: 1; /* Puts search below logo on small screens */
+            }
+            .app-list {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 15px;
+            }
+            .app-card {
+                width: 120px;
+                padding: 10px;
+            }
+            .app-card img {
+                width: 70px;
+                height: 70px;
+            }
+            .app-card .app-name {
+                font-size: 1em;
+            }
+            .app-detail-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+            }
+            .app-detail-header img {
+                width: 100px;
+                height: 100px;
+            }
+            .app-detail-info h2 {
+                font-size: 1.8em;
+            }
+            .screenshots img {
+                width: 120px;
+                height: 200px;
+            }
+            .install-button {
+                width: 100%;
+                margin: 0 auto 20px auto;
+                padding: 12px 20px;
+                font-size: 1.1em;
+            }
+            .navbar button {
+                font-size: 0.8em;
+                padding: 8px;
+            }
+            .navbar button i {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-rocket"></i>App Market</div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search apps...">
+            <button onclick="searchApps()"><i class="fas fa-search"></i></button>
+        </div>
+    </header>
+
+    <div id="homePage" class="page">
+        <div class="app-list" id="appList">
+            <!-- Apps will be loaded here -->
+        </div>
+    </div>
+
+    <div id="appDetailPage" class="page app-detail-page">
+        <button class="back-button" onclick="showHomePage()"><i class="fas fa-arrow-left"></i> Back</button>
+        <div class="app-detail-header">
+            <img id="detailAppLogo" src="" alt="App Logo">
+            <div class="app-detail-info">
+                <h2 id="detailAppName"></h2>
+                <p>Downloads: <span id="detailAppDownloads"></span></p>
+                <p>Size: <span id="detailAppSize"></span> MB</p>
+            </div>
+        </div>
+        <h3>Screenshots:</h3>
+        <div class="screenshots" id="detailScreenshots">
+            <!-- Screenshots will be loaded here -->
+        </div>
+        <button class="install-button" id="installButton">
+            <div class="install-progress" id="installProgress"></div>
+            <span id="installText"><i class="fas fa-download"></i> Install</span>
+        </button>
+    </div>
+
+    <div id="addAppPage" class="page app-detail-page" style="display: none;">
+        <button class="back-button" onclick="showHomePage()"><i class="fas fa-arrow-left"></i> Back</button>
+        <h2>নতুন অ্যাপ যোগ করুন</h2>
+
+        <label for="addAppName">অ্যাপের নাম</label>
+        <input type="text" id="addAppName" placeholder="যেমন: আমার অ্যাপ">
+
+        <label for="addAppLogoUrl">লোগো URL (ImgBB/অন্যান্য ইমেজ লিংক)</label>
+        <input type="text" id="addAppLogoUrl" placeholder="লোগোর সরাসরি লিঙ্ক দিন">
+
+        <label for="addAppApkUrl">APK ফাইল URL (Google Drive শেয়ারযোগ্য লিংক)</label>
+        <input type="text" id="addAppApkUrl" placeholder="APK ফাইলের সরাসরি ডাউনলোড লিঙ্ক দিন">
+
+        <label for="addAppApkSize">APK সাইজ (MB-এ)</label>
+        <input type="number" id="addAppApkSize" placeholder="যেমন: 25.5" step="0.1">
+
+        <label>স্ক্রিনশট URL (1 থেকে 7টি):</label>
+        <div id="screenshotUrlContainer">
+            <input type="text" class="screenshot-url-input" placeholder="স্ক্রিনশট 1 URL" oninput="checkAndAddScreenshotInput(this)">
+            <!-- New screenshot inputs will be added here dynamically -->
+        </div>
+
+        <label>কীওয়ার্ডস:</label>
+        <div id="keywordInputContainer">
+            <input type="text" class="keyword-input" placeholder="যেমন: গেমিং, ইউটিলিটি">
+            <button type="button" onclick="addKeywordInput()" style="margin-left: 5px;"><i class="fas fa-plus"></i> আরও কীওয়ার্ড</button>
+        </div>
+        <button onclick="submitNewApp()">অ্যাপ যোগ করুন</button>
+    </div>
+
+    <div id="downloadsPage" class="page app-detail-page" style="display: none;">
+        <button class="back-button" onclick="showHomePage()"><i class="fas fa-arrow-left"></i> Back</button>
+        <h2>My Downloads</h2>
+        <div id="downloadedAppsList" class="app-list">
+            <!-- Downloaded apps will be shown here -->
+        </div>
+    </div>
+
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <span class="close-btn" onclick="hideFullscreen()"><i class="fas fa-times"></i></span>
+        <img id="fullscreenImage" src="" alt="Fullscreen Screenshot">
+    </div>
+
+    <div class="upload-overlay" id="uploadProgressOverlay">
+        <div class="upload-progress-bar-container">
+            <div class="upload-progress-bar" id="uploadProgressBar"></div>
+        </div>
+        <p id="uploadPercentage">0%</p>
+        <p id="uploadStatusText">Uploading...</p>
+        <p id="uploadCurrentFile"></p>
+    </div>
+
+    <nav class="navbar">
+        <button id="homeBtn" class="active" onclick="showHomePage()"><i class="fas fa-home"></i>Home</button>
+        <button id="addBtn" onclick="showAddAppPage()"><i class="fas fa-plus-circle"></i>Add</button>
+        <button id="downloadBtn" onclick="showDownloadsPage()"><i class="fas fa-download"></i>Downloads</button>
+    </nav>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script>
+        // Firebase Configuration (User)
+        const firebaseConfig = {
+            apiKey: "AIzaSyC3If51cImJs7Qbo_gsg10z-mINfWKcCyU",
+            authDomain: "wen-24-default-rtdb.firebaseapp.com",
+            databaseURL: "https://wen-24-default-rtdb.firebaseio.com",
+            projectId: "wen-24",
+            storageBucket: "gs://wen-24.firebasestorage.app",
+            appId: "1:290407627139:android:ae8671d7576af9e09b5eb6"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const storage = firebase.storage();
+
+        let currentApp = null;
+        let downloadedApps = JSON.parse(localStorage.getItem('downloadedApps')) || [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadApps();
+        });
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById(pageId).style.display = 'block';
+            document.querySelectorAll('.navbar button').forEach(btn => btn.classList.remove('active'));
+            if (pageId === 'homePage') document.getElementById('homeBtn').classList.add('active');
+            if (pageId === 'addAppPage') document.getElementById('addBtn').classList.add('active');
+            if (pageId === 'downloadsPage') document.getElementById('downloadBtn').classList.add('active');
+        }
+
+        function showHomePage() {
+            showPage('homePage');
+            loadApps(); // Reload apps when returning home
+        }
+
+        function showAddAppPage() {
+            showPage('addAppPage');
+            // Reset form for adding a new app
+            document.getElementById('addAppName').value = '';
+            document.getElementById('addAppLogoUrl').value = '';
+            document.getElementById('addAppApkUrl').value = '';
+            document.getElementById('addAppApkSize').value = '';
+
+            // Reset screenshot inputs
+            const screenshotContainer = document.getElementById('screenshotUrlContainer');
+            screenshotContainer.innerHTML = '<input type="text" class="screenshot-url-input" placeholder="স্ক্রিনশট 1 URL" oninput="checkAndAddScreenshotInput(this)">';
+
+            // Reset keyword inputs
+            document.getElementById('keywordInputContainer').innerHTML = '<input type="text" class="keyword-input" placeholder="যেমন: গেমিং, ইউটিলিটি"><button type="button" onclick="addKeywordInput()" style="margin-left: 5px;"><i class="fas fa-plus"></i> আরও কীওয়ার্ড</button>';
+        }
+
+        function showDownloadsPage() {
+            showPage('downloadsPage');
+            renderDownloadedApps();
+        }
+
+        async function loadApps() {
+            const appListDiv = document.getElementById('appList');
+            appListDiv.innerHTML = '';
+            const appsRef = database.ref('apps');
+            appsRef.on('value', (snapshot) => {
+                appListDiv.innerHTML = ''; // Clear existing apps
+                snapshot.forEach((childSnapshot) => {
+                    const app = childSnapshot.val();
+                    const appId = childSnapshot.key;
+                    const appCard = `
+                        <div class="app-card" onclick="showAppDetail('${appId}')">
+                            <img src="${app.logoUrl || 'https://via.placeholder.com/90/6200EE/FFFFFF?text=APP'}" alt="${app.name}">
+                            <div class="app-name">${app.name}</div>
+                            <div class="downloads">Downloads: ${app.downloads || 0}</div>
+                        </div>
+                    `;
+                    appListDiv.innerHTML += appCard;
+                });
+            });
+        }
+
+        async function showAppDetail(appId) {
+            showPage('appDetailPage');
+            const appRef = database.ref('apps/' + appId);
+            appRef.once('value', (snapshot) => {
+                currentApp = snapshot.val();
+                currentApp.id = appId; // Store the ID
+                document.getElementById('detailAppLogo').src = currentApp.logoUrl || 'https://via.placeholder.com/120/6200EE/FFFFFF?text=APP';
+                document.getElementById('detailAppName').innerText = currentApp.name;
+                document.getElementById('detailAppDownloads').innerText = currentApp.downloads || 0;
+                // Convert bytes to MB, handle potential null/undefined size
+                document.getElementById('detailAppSize').innerText = currentApp.size ? (currentApp.size / (1024 * 1024)).toFixed(2) : 'N/A';
+
+                const screenshotsDiv = document.getElementById('detailScreenshots');
+                screenshotsDiv.innerHTML = '';
+                if (currentApp.screenshots) {
+                    currentApp.screenshots.forEach(ssUrl => {
+                        screenshotsDiv.innerHTML += `<img src="${ssUrl}" onclick="showFullscreen('${ssUrl}')">`;
+                    });
+                }
+            });
+        }
+
+        function searchApps() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const appListDiv = document.getElementById('appList');
+            appListDiv.innerHTML = ''; // Clear current list
+            const appsRef = database.ref('apps');
+            appsRef.once('value', (snapshot) => {
+                const resultsFound = [];
+                snapshot.forEach((childSnapshot) => {
+                    const app = childSnapshot.val();
+                    const appId = childSnapshot.key;
+                    const appName = app.name.toLowerCase();
+                    const keywords = app.keywords ? app.keywords.map(k => k.toLowerCase()) : [];
+                    if (appName.includes(searchTerm) || keywords.some(keyword => keyword.includes(searchTerm))) {
+                        const appCard = `
+                            <div class="app-card" onclick="showAppDetail('${appId}')">
+                                <img src="${app.logoUrl || 'https://via.placeholder.com/90/6200EE/FFFFFF?text=APP'}" alt="${app.name}">
+                                <div class="app-name">${app.name}</div>
+                                <div class="downloads">Downloads: ${app.downloads || 0}</div>
+                            </div>
+                        `;
+                        resultsFound.push(appCard);
+                    }
+                });
+                if (resultsFound.length === 0) {
+                    appListDiv.innerHTML = '<p style="text-align: center; color: var(--text-light); margin-top: 50px;">No apps found matching your search.</p>';
+                } else {
+                    appListDiv.innerHTML = resultsFound.join('');
+                }            }
+        );
+    }
+
+    function showFullscreen(imageUrl) {
+        const overlay = document.getElementById('fullscreenOverlay');
+        document.getElementById('fullscreenImage').src = imageUrl;
+        overlay.style.display = 'flex';
+        setTimeout(() => {
+            overlay.classList.add('active');
+        }, 10); // Small delay for transition
+    }
+
+    function hideFullscreen() {
+        const overlay = document.getElementById('fullscreenOverlay');
+        overlay.classList.remove('active');
+        setTimeout(() => {
+            overlay.style.display = 'none';
+            document.getElementById('fullscreenImage').src = '';
+        }, 300); // Match CSS transition duration
+    }
+
+    document.getElementById('installButton').addEventListener('click', async () => {
+        if (!currentApp) return;
+
+        const installButton = document.getElementById('installButton');
+        const installProgress = document.getElementById('installProgress');
+        const installText = document.getElementById('installText');
+
+        // Prevent multiple clicks during installation
+        if (installButton.classList.contains('downloading') || installButton.classList.contains('installing')) {
+            return;
+        }
+
+        installButton.classList.add('downloading');
+        installProgress.style.display = 'block';
+        installProgress.style.width = '0%'; // Reset progress
+        installText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+
+        // Simulate download progress
+        let downloadPercentage = 0;
+        const downloadSimulationInterval = setInterval(() => {
+            downloadPercentage += 5; // Increment by 5%
+            if (downloadPercentage <= 100) {
+                installProgress.style.width = `${downloadPercentage}%`;
+            }
+
+            if (downloadPercentage >= 100) {
+                clearInterval(downloadSimulationInterval);
+                installButton.classList.remove('downloading');
+                installButton.classList.add('installing');
+                installText.innerHTML = '<i class="fas fa-cog fa-spin"></i> Installing...';
+
+                // Simulate installation progress
+                let installPercentage = 0;
+                const installSimulationInterval = setInterval(() => {
+                    installPercentage += 10; // Increment by 10%
+                    if (installPercentage <= 100) {
+                        installProgress.style.width = `${installPercentage}%`;
+                    }
+                    if (installPercentage >= 100) {
+                        clearInterval(installSimulationInterval);
+                        installButton.classList.remove('installing');
+                        installText.innerHTML = '<i class="fas fa-check-circle"></i> Installed';
+                        installButton.style.backgroundColor = 'var(--success-color)'; // Revert to success color
+
+                        // Update download count in Firebase
+                        const appRef = database.ref('apps/' + currentApp.id);
+                        appRef.transaction((app) => {
+                            if (app) {
+                                app.downloads = (app.downloads || 0) + 1;
+                            }
+                            return app;
+                        });
+
+                        // Add app to localStorage (downloadedApps list)
+                        const isAlreadyDownloaded = downloadedApps.some(app => app.id === currentApp.id);
+                        if (!isAlreadyDownloaded) {
+                            downloadedApps.push({
+                                id: currentApp.id,
+                                name: currentApp.name,
+                                logoUrl: currentApp.logoUrl,
+                                size: currentApp.size,
+                                apkUrl: currentApp.apkUrl // Assuming apkUrl is available in currentApp
+                            });
+                            localStorage.setItem('downloadedApps', JSON.stringify(downloadedApps));
+                            renderDownloadedApps(); // Re-render the downloads page if it's open
+                        }
+
+                        // Reset button state after a short delay
+                        setTimeout(() => {
+                            installButton.style.backgroundColor = 'var(--success-color)'; // Original install color
+                            installText.innerHTML = '<i class="fas fa-download"></i> Install';
+                            installProgress.style.display = 'none';
+                            installProgress.style.width = '0%';
+                        }, 1500); // Wait 1.5 seconds before resetting
+                    }
+                }, 200); // Install progress updates every 200ms
+            }
+        }, 300); // Download progress updates every 300ms
+    });
+
+    // --- Functions for Add App Page ---
+    const IMGBB_API_KEY = 'c2ae31ac49598187cb87a450b852436b'; // Your ImgBB API Key
+
+    function addKeywordInput() {
+        const container = document.getElementById('keywordInputContainer');
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'keyword-input';
+        input.placeholder = 'যেমন: নতুন কীওয়ার্ড';
+        container.insertBefore(input, container.lastElementChild); // Insert before the "Add Keyword" button
+    }
+
+    function addScreenshotInput() {
+        const container = document.getElementById('screenshotUrlContainer');
+        const currentInputs = container.querySelectorAll('.screenshot-url-input');
+        if (currentInputs.length >= 7) {
+            alert('সর্বোচ্চ 7টি স্ক্রিনশট URL যোগ করা যাবে।');
+            return;
+        }
+
+        const newInput = document.createElement('input');
+        newInput.type = 'text';
+        newInput.className = 'screenshot-url-input';
+        newInput.placeholder = `স্ক্রিনশট ${currentInputs.length + 1} URL`;
+        newInput.setAttribute('oninput', 'checkAndAddScreenshotInput(this)');
+        container.appendChild(newInput);
+    }
+
+    function checkAndAddScreenshotInput(currentInput) {
+        const container = document.getElementById('screenshotUrlContainer');
+        const inputs = container.querySelectorAll('.screenshot-url-input');
+        const lastInput = inputs[inputs.length - 1];
+
+        // If the current input is the last one and it has content, add a new input
+        if (currentInput === lastInput && currentInput.value.trim() !== '') {
+            addScreenshotInput();
+        }
+    }
+
+
+    async function uploadImageToImgBB(file) {
+        return new Promise((resolve, reject) => {
+            const formData = new FormData();
+            formData.append('image', file);
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, true);
+
+            xhr.onreadystatechange = () => {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        const response = JSON.parse(xhr.responseText);
+                        if (response.data && response.data.url) {
+                            resolve(response.data.url);
+                        } else {
+                            reject(new Error('ImgBB upload failed: Invalid response'));
+                        }
+                    } else {
+                        console.error("ImgBB Upload Failed:", xhr.responseText);
+                        reject(new Error(`Failed to upload image to ImgBB. Status: ${xhr.status}`));
+                    }
+                }
+            };
+            xhr.onerror = (error) => {
+                console.error("XHR Error during ImgBB upload:", error);
+                reject(error);
+            };
+            xhr.send(formData);
+        });
+    }
+
+
+    async function submitNewApp() {
+        const appName = document.getElementById('addAppName').value.trim();
+        const appLogoUrl = document.getElementById('addAppLogoUrl').value.trim();
+        const appApkUrl = document.getElementById('addAppApkUrl').value.trim();
+        const appApkSize = parseFloat(document.getElementById('addAppApkSize').value.trim());
+
+        // Collect all screenshot URLs from dynamic inputs
+        const screenshotUrlInputs = document.querySelectorAll('#screenshotUrlContainer .screenshot-url-input');
+        const screenshotUrls = Array.from(screenshotUrlInputs)
+                                   .map(input => input.value.trim())
+                                   .filter(Boolean); // Filter out empty strings
+
+        const keywordInputs = document.querySelectorAll('#keywordInputContainer .keyword-input');
+        const keywords = Array.from(keywordInputs).map(input => input.value.trim()).filter(Boolean);
+
+        // Validation
+        if (!appName || !appLogoUrl || screenshotUrls.length === 0 || !appApkUrl || isNaN(appApkSize) || appApkSize <= 0) {
+            alert('দয়া করে সমস্ত প্রয়োজনীয় ক্ষেত্র পূরণ করুন: অ্যাপের নাম, লোগো URL, স্ক্রিনশট URL, APK ফাইল URL এবং APK সাইজ (MB-এ)।');
+            return;
+        }
+        if (screenshotUrls.length < 1 || screenshotUrls.length > 7) {
+            alert('দয়া করে 1 থেকে 7টি স্ক্রিনশট URL দিন।');
+            return;
+        }
+
+        document.getElementById('uploadProgressOverlay').style.display = 'flex';
+        document.getElementById('uploadProgressBar').style.width = '0%';
+        document.getElementById('uploadPercentage').innerText = '0%';
+        document.getElementById('uploadCurrentFile').innerText = '';
+        document.getElementById('uploadStatusText').innerText = 'অ্যাপের তথ্য আপলোড হচ্ছে...';
+
+        try {
+            // All image/logo uploads are handled externally by the user providing ImgBB/direct URLs.
+            // No direct file uploads from this form to ImgBB for logo/screenshots as per new request.
+
+            // Save app data to Firebase Realtime Database
+            const newAppRef = database.ref('apps').push();
+            await newAppRef.set({
+                name: appName,
+                logoUrl: appLogoUrl,
+                screenshots: screenshotUrls,
+                apkUrl: appApkUrl,
+                size: appApkSize * 1024 * 1024, // Store size in bytes (if input is MB)
+                downloads: 0,
+                keywords: keywords
+            });
+
+            alert('অ্যাপ সফলভাবে যোগ করা হয়েছে!');
+            document.getElementById('uploadProgressOverlay').style.display = 'none'; // Hide overlay
+            showHomePage(); // Go back to home page after successful submission
+        } catch (error) {
+            console.error("অ্যাপ যোগ করতে সমস্যা হয়েছে:", error);
+            alert('অ্যাপ যোগ করতে ব্যর্থ। অনুগ্রহ করে আবার চেষ্টা করুন। Error: ' + error.message);
+            document.getElementById('uploadProgressOverlay').style.display = 'none'; // Hide overlay
+        }
+    }
+
+    // --- Functions for Downloads Page ---
+    function renderDownloadedApps() {
+        const downloadedAppsListDiv = document.getElementById('downloadedAppsList');
+        downloadedAppsListDiv.innerHTML = '';
+
+        if (downloadedApps.length === 0) {
+            downloadedAppsListDiv.innerHTML = '<p style="text-align: center; color: var(--text-light); margin-top: 50px;">You haven\'t downloaded any apps yet.</p>';
+            return;
+        }
+
+        downloadedApps.forEach(app => {
+            const appCard = `
+                <div class="app-card">
+                    <img src="${app.logoUrl || 'https://via.placeholder.com/90/6200EE/FFFFFF?text=APP'}" alt="${app.name}">
+                    <div class="app-name">${app.name}</div>
+                    <div class="downloads">Size: ${(app.size / (1024 * 1024)).toFixed(2)} MB</div>
+                    <button onclick="reinstallApp('${app.id}', '${app.apkUrl}', '${app.name}')"><i class="fas fa-redo"></i> Reinstall</button>
+                    <button onclick="deleteDownloadedApp('${app.id}')"><i class="fas fa-trash-alt"></i> Delete</button>
+                </div>
+            `;
+            downloadedAppsListDiv.innerHTML += appCard;
+        });
+    }
+
+    async function reinstallApp(appId, apkUrl, appName) {
+        if (confirm(`${appName} পুনরায় ইনস্টল করতে চান? এটি Google Drive থেকে ডাউনলোড শুরু করবে।`)) {
+            window.open(apkUrl, '_blank'); // Open the Google Drive link in a new tab
+        }
+    }
+
+    function deleteDownloadedApp(appId) {
+        if (confirm('Are you sure you want to delete this app from your downloads?')) {
+            downloadedApps = downloadedApps.filter(app => app.id !== appId);
+            localStorage.setItem('downloadedApps', JSON.stringify(downloadedApps));
+            renderDownloadedApps(); // Update the UI
+            alert('App deleted from downloads.');
+        }
+    }
+</script>
+  </body>
+</html>
